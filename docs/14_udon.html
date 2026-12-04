@@ -105,6 +105,7 @@
 <section id="api">
 <h2>他のUdonから操作する（外部制御API）</h2>
 <div class="tip">同期範囲の設計、状態の読み取り、複数台の同時操作といった組み立て方は<a href="15_show.html">まとまった演出を組む</a>にまとめてあります。</div>
+<div class="warning"><strong>ネットワークのイベントの中からは呼べません（R38.2 から）。</strong> 引数なしの公開イベントは、ほかの人の <code>SendCustomNetworkEvent</code> でも呼べてしまうため、電源・プリセット・範囲・画質・照明の種類を変えるイベントは、ネットワークのイベントの処理の中では何もしません。<code>[NetworkCallable]</code> の関数や <code>SendCustomNetworkEvent</code> で呼ばれた関数の中から呼んでも止まり、最初の1回だけコンソールに知らせが出ます。全員に効かせたいときは、電源・プリセットの範囲をグローバルにして、1人の手元から呼んでください。所有者の書いた値が全員に届きます。ボタンや自分のスクリプトから直接呼ぶ場合は、これまでどおり動きます。</div>
 <p><strong>他のギミックからミラーボールを操作できます。</strong> DJブースのボタン、ライブ演出のタイムライン、独自のUIなどから呼ぶ想定です。</p>
 <p><code>UdonBehaviour.SendCustomEvent</code> はイベント名を<strong>文字列</strong>で呼びます。ここに載せた名前は<strong>変えません。</strong> 変えると、それを呼んでいるワールドが静かに壊れるためです。</p>
 
